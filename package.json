@@ -1,0 +1,21 @@
+{
+  "name": "mtls",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "robot:manufacture": "bun run robot/manufacture.robot.ts",
+    "robot:connect": "bun run robot/connect-device.robot.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@types/node-forge": "^1.3.14",
+    "aws-iot-device-sdk-v2": "^1.25.0",
+    "node-forge": "^1.3.3"
+  }
+}

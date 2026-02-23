@@ -1,0 +1,12 @@
+{
+    "name": "mtls-client",
+    "version": "1.0.0",
+    "scripts": {
+        "gen-certs": "bun run src/features/certs/gen-certs.ts",
+        "request": "bun run src/features/request/request.ts",
+        "start": "bun run src/features/certs/gen-certs.ts && bun run src/features/request/request.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "latest"
+    }
+}
