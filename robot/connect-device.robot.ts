@@ -54,25 +54,44 @@ async function connect_with_retry() {
 
   // Example: Publish to a topic
   // TODO: add policy to only publish with org id as a prefix
-  const topic = `robots/${CLIENT_ID}/telemetry`;
-  const msg = { timestamp: Date.now(), status: "operational" };
 
+  const topicSuscribe = `robots/${CLIENT_ID}/orders`;
   const message = await connection.subscribe(
-    topic,
+    topicSuscribe,
     mqtt.QoS.AtLeastOnce,
     (topic, payload) => {
+      console.log("callback called");
       const decoder = new TextDecoder("utf-8");
       console.log(`Received message on ${topic}: ${decoder.decode(payload)}`);
     },
   );
   console.log({ message });
-  console.log("listening to topic: ", topic);
+  console.log("listening to topic: ", topicSuscribe);
+
+  const topic = `robots/${CLIENT_ID}/telemetry`;
+  const msg = { timestamp: Date.now(), status: "operational" };
+  try {
+    const res = await connection.publish(
+      "robots/ROBOT-SERIAL-2/telemetry",
+      JSON.stringify({ message: "this should failed" }),
+      mqtt.QoS.AtMostOnce,
+    );
+    console.log(res);
+  } catch (error) {
+    console.log(
+      "failed cause policy only allows connection to the same client id",
+    );
+    console.error(error);
+  }
 
   await connection.publish(topic, JSON.stringify(msg), mqtt.QoS.AtLeastOnce);
 
   console.log(`Published to ${topic}`);
 
-  while (true) {}
+  setInterval(() => {
+    // This keeps the event loop active without hogging the CPU
+    // and allows the MQTT callbacks to actually fire.
+  }, 1000);
 }
 
 connect_with_retry();
